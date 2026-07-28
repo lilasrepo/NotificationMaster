@@ -1,11 +1,11 @@
-# NotificationMaster（繁中移植版 · TC12） / Traditional-Chinese Port
+# NotificationMaster（繁中移植版 · TC13） / Traditional-Chinese Port
 
 > 遊戲最小化時通知你各種事件。<br>
 > Notifies you about in-game events while the game is minimized.
 
-**繁體中文**：這是 **[NotificationMaster](https://github.com/NightmareXIV/NotificationMaster)** 的繁體中文客戶端移植版，對應 **FFXIV 7.1 / yanmucorp Dalamud API12（.NET 9）**。本專案僅做相容性移植，**非官方、非原作維護**；所有原始功能與設計著作權歸原作者 **NightmareXIV**。
+**繁體中文**：這是 **[NotificationMaster](https://github.com/NightmareXIV/NotificationMaster)** 的繁體中文客戶端移植版，對應 **FFXIV 7.20 / yanmucorp Dalamud API13（.NET 9）**。本專案僅做相容性移植，**非官方、非原作維護**；所有原始功能與設計著作權歸原作者 **NightmareXIV**。
 
-**English**: A Traditional-Chinese-client port of **[NotificationMaster](https://github.com/NightmareXIV/NotificationMaster)** targeting **FFXIV 7.1 / yanmucorp Dalamud API12 (.NET 9)**. Compatibility port only — **unofficial and not maintained by the original author**. All original work © **NightmareXIV**.
+**English**: A Traditional-Chinese-client port of **[NotificationMaster](https://github.com/NightmareXIV/NotificationMaster)** targeting **FFXIV 7.20 / yanmucorp Dalamud API13 (.NET 9)**. Compatibility port only — **unofficial and not maintained by the original author**. All original work © **NightmareXIV**.
 
 ---
 
@@ -24,7 +24,7 @@ Sends notifications for events like chat messages, approaching map flags, duty f
    ```
    https://raw.githubusercontent.com/lilasrepo/DalamudPlugins/main/pluginmaster.json
    ```
-4. 輸入 `/xlplugins`，搜尋 **NotificationMaster (TC12)** → 安裝 → 啟用。
+4. 輸入 `/xlplugins`，搜尋 **NotificationMaster (TC13)** → 安裝 → 啟用。
 
 **English**
 1. Launch the Traditional-Chinese client with **XIVTCLauncher**.
@@ -33,14 +33,14 @@ Sends notifications for events like chat messages, approaching map flags, duty f
    ```
    https://raw.githubusercontent.com/lilasrepo/DalamudPlugins/main/pluginmaster.json
    ```
-4. Type `/xlplugins`, search **NotificationMaster (TC12)** → Install → Enable.
+4. Type `/xlplugins`, search **NotificationMaster (TC13)** → Install → Enable.
 
 ## 對應版本 / Compatibility
 
 | 項目 / Item | 版本 / Version |
 |---|---|
-| 遊戲 / Game | FFXIV 7.1（繁中客戶端 / TC client） |
-| Dalamud | yanmucorp API12（.NET 9） |
+| 遊戲 / Game | FFXIV 7.20（繁中客戶端 / TC client） |
+| Dalamud | yanmucorp API13（.NET 9） |
 | 移植自上游 / Ported from upstream | v2.1.1.16 |
 
 ## 原作與授權 / Credits & License
