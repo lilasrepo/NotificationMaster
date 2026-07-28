@@ -6,10 +6,10 @@ namespace NotificationMaster;
 internal unsafe class ApproachingMapFlag
 {
     private NotificationMaster p;
-    internal float flagX => AgentMap.Instance()->FlagMapMarker.XFloat;
-    internal float flagY => AgentMap.Instance()->FlagMapMarker.YFloat;
-    internal uint flagTerritory => AgentMap.Instance()->FlagMapMarker.TerritoryId;
-    internal bool isFlagSet => AgentMap.Instance()->IsFlagMarkerSet;
+    internal float flagX => AgentMap.Instance()->FlagMapMarkers[0].XFloat;
+    internal float flagY => AgentMap.Instance()->FlagMapMarkers[0].YFloat;
+    internal uint flagTerritory => AgentMap.Instance()->FlagMapMarkers[0].TerritoryId;
+    internal bool isFlagSet => AgentMap.Instance()->FlagMarkerCount > 0;
 
     public void Dispose()
     {
