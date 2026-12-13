@@ -9,27 +9,27 @@ internal partial class ConfigGui
     {
         var id = 0;
         var toDelete = -1;
-        if(ImGui.Checkbox("Enable", ref p.cfg.chatMessage_Enable))
+        if(ImGui.Checkbox(TcLoc.L("Enable"), ref p.cfg.chatMessage_Enable))
         {
             ChatMessage.Setup(p.cfg.chatMessage_Enable, p);
         }
         if(p.cfg.chatMessage_Enable)
         {
             //ImGui.TextColored(ImGui.ColorConvertU32ToFloat4(0xff0000ff), "Triggers are paused while configuration is open.");
-            ImGui.TextWrapped("When chat message matching any rule received, if FFXIV is running in background:");
-            ImGui.Checkbox("Show tray notification", ref p.cfg.chatMessage_ShowToastNotification);
-            ImGui.Checkbox("Flash taskbar icon", ref p.cfg.chatMessage_FlashTrayIcon);
-            ImGui.Checkbox("Bring FFXIV to foreground", ref p.cfg.chatMessage_AutoActivateWindow);
-            ImGui.Checkbox("Execute actions even if game is active", ref p.cfg.chatMessage_AlwaysExecute);
+            ImGui.TextWrapped(TcLoc.T("When chat message matching any rule received, if FFXIV is running in background:"));
+            ImGui.Checkbox(TcLoc.L("Show tray notification"), ref p.cfg.chatMessage_ShowToastNotification);
+            ImGui.Checkbox(TcLoc.L("Flash taskbar icon"), ref p.cfg.chatMessage_FlashTrayIcon);
+            ImGui.Checkbox(TcLoc.L("Bring FFXIV to foreground"), ref p.cfg.chatMessage_AutoActivateWindow);
+            ImGui.Checkbox(TcLoc.L("Execute actions even if game is active"), ref p.cfg.chatMessage_AlwaysExecute);
             ForegroundWarning(p.cfg.chatMessage_AutoActivateWindow);
             DrawSoundSettings(ref p.cfg.chatMessage_SoundSettings);
             DrawHttpMaster(p.cfg.chatMessage_HttpRequests, ref p.cfg.chatMessage_HttpRequestsEnable,
                 "$S - sender\n$M - message\n$T - chat type");
             ImGui.Separator();
-            if(ImGui.CollapsingHeader("Triggers"))
+            if(ImGui.CollapsingHeader(TcLoc.L("Triggers")))
             {
                 //ImGui.BeginChild("##trigs");
-                if(ImGui.Button("Add"))
+                if(ImGui.Button(TcLoc.L("Add")))
                 {
                     p.cfg.chatMessage_Elements.Add(new ChatMessageElement());
                 }
@@ -39,15 +39,15 @@ internal partial class ConfigGui
                 ImGui.SetColumnWidth(2, ImGuiEx.GetWindowContentRegionWidth() - 150 - 150 - 100 - 40);
                 ImGui.SetColumnWidth(3, 100f);
                 ImGui.SetColumnWidth(4, 40f);
-                ImGui.Text("Type");
+                ImGui.Text(TcLoc.T("Type"));
                 ImGui.NextColumn();
-                ImGui.Text("Sender");
+                ImGui.Text(TcLoc.T("Sender"));
                 ImGui.NextColumn();
-                ImGui.Text("Message");
+                ImGui.Text(TcLoc.T("Message"));
                 ImGui.NextColumn();
-                ImGui.Text("Search mode");
+                ImGui.Text(TcLoc.T("Search mode"));
                 ImGui.NextColumn();
-                ImGui.Text("Del");
+                ImGui.Text(TcLoc.T("Del"));
                 ImGui.NextColumn();
                 ImGui.Columns(1);
                 for(var i = 0; i < p.cfg.chatMessage_Elements.Count; i++)
@@ -76,7 +76,7 @@ internal partial class ConfigGui
                         ImGui.SetNextItemWidth(50f);
                         ImGui.InputInt("##typecustom" + i, ref CustomTypeToAdd, 0, 0);
                         ImGui.SameLine();
-                        if(ImGui.Button("Add custom type"))
+                        if(ImGui.Button(TcLoc.L("Add custom type")))
                         {
                             elem.ChatTypes.Add((ushort)CustomTypeToAdd);
                             CustomTypeToAdd = 0;
@@ -93,21 +93,21 @@ internal partial class ConfigGui
                     ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
                     ImGui.Combo("##f4" + i, ref elem.CompareType, ChatMessageElement.CompareTypes, ChatMessageElement.CompareTypes.Length);
                     ImGui.NextColumn();
-                    if(ImGui.Button("[X]##del" + i))
+                    if(ImGui.Button(TcLoc.L("[X]##del") + i))
                     {
                         toDelete = i;
                     }
                     ImGui.NextColumn();
                     ImGui.Columns(1);
-                    ImGui.Text("Exceptions:");
+                    ImGui.Text(TcLoc.T("Exceptions:"));
                     ImGui.SameLine();
-                    ImGui.Checkbox("No flashing##" + i, ref elem.NoFlash);
+                    ImGui.Checkbox(TcLoc.L("No flashing##") + i, ref elem.NoFlash);
                     ImGui.SameLine();
-                    ImGui.Checkbox("No bring to foreground##" + i, ref elem.NoForeground);
+                    ImGui.Checkbox(TcLoc.L("No bring to foreground##") + i, ref elem.NoForeground);
                     ImGui.SameLine();
-                    ImGui.Checkbox("No toast##" + i, ref elem.NoToast);
+                    ImGui.Checkbox(TcLoc.L("No toast##") + i, ref elem.NoToast);
                     ImGui.SameLine();
-                    ImGui.Checkbox("No HTTP##" + i, ref elem.NoHTTP);
+                    ImGui.Checkbox(TcLoc.L("No HTTP##") + i, ref elem.NoHTTP);
                     ImGui.Separator();
                 }
                 //ImGui.EndChild();
@@ -124,18 +124,18 @@ internal partial class ConfigGui
                 }
                 toDelete = -1;
             }
-            if(ImGui.CollapsingHeader("Message log"))
+            if(ImGui.CollapsingHeader(TcLoc.L("Message log")))
             {
                 //ImGui.BeginChild("##nm_chatlog");
-                ImGui.Checkbox("Pause log", ref p.chatMessage.pause);
+                ImGui.Checkbox(TcLoc.L("Pause log"), ref p.chatMessage.pause);
                 if(p.chatMessage != null)
                 {
                     ImGui.Columns(3);
-                    ImGui.Text("Type");
+                    ImGui.Text(TcLoc.T("Type"));
                     ImGui.NextColumn();
-                    ImGui.Text("Sender");
+                    ImGui.Text(TcLoc.T("Sender"));
                     ImGui.NextColumn();
-                    ImGui.Text("Message");
+                    ImGui.Text(TcLoc.T("Message"));
                     ImGui.NextColumn();
                     ImGui.Columns(1);
                     foreach(var e in p.chatMessage.ChatLog)
@@ -170,7 +170,7 @@ internal partial class ConfigGui
                 }
                 else
                 {
-                    ImGui.Text("Error");
+                    ImGui.Text(TcLoc.T("Error"));
                 }
                 //ImGui.EndChild();
             }

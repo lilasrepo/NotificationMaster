@@ -9,7 +9,7 @@ internal partial class ConfigGui
     private int tCounter = 0;
     internal void DrawMobPulledConfig()
     {
-        if(ImGui.Checkbox("Enable", ref p.cfg.mobPulled_Enable))
+        if(ImGui.Checkbox(TcLoc.L("Enable"), ref p.cfg.mobPulled_Enable))
         {
             MobPulled.Setup(p.cfg.mobPulled_Enable, p);
         }
@@ -23,29 +23,29 @@ internal partial class ConfigGui
                 p.mobPulled.RebuildMobNames();
                 p.mobPulled.ClearIgnoredMobs();
             }
-            ImGui.TextColored(ImGuiColors.DalamudOrange, "Please note that is required that you CAN SEE the mob for plugin to detect it's pull.\n" +
+            ImGui.TextColored(ImGuiColors.DalamudOrange, TcLoc.T("Please note that is required that you CAN SEE the mob for plugin to detect it's pull.\n" +
                 "If your area is extremely congested, A ranks may disappear.\n" +
-                "S/SS should always be visible, however. Solution to this problem will come at a later date.");
-            ImGui.Text($"When mob from list in specified zones is pulled, do the following{(p.cfg.mobPulled_AlwaysExecute ? "" : " if FFXIV is running in background")}:");
-            ImGui.Checkbox("Show tray notification", ref p.cfg.mobPulled_ShowToastNotification);
-            ImGui.Checkbox("Flash taskbar icon", ref p.cfg.mobPulled_FlashTrayIcon);
-            ImGui.Checkbox("Bring FFXIV to foreground", ref p.cfg.mobPulled_AutoActivateWindow);
+                "S/SS should always be visible, however. Solution to this problem will come at a later date."));
+            ImGui.Text(TcLoc.T($"When mob from list in specified zones is pulled, do the following{(p.cfg.mobPulled_AlwaysExecute ? "" : " if FFXIV is running in background")}:"));
+            ImGui.Checkbox(TcLoc.L("Show tray notification"), ref p.cfg.mobPulled_ShowToastNotification);
+            ImGui.Checkbox(TcLoc.L("Flash taskbar icon"), ref p.cfg.mobPulled_FlashTrayIcon);
+            ImGui.Checkbox(TcLoc.L("Bring FFXIV to foreground"), ref p.cfg.mobPulled_AutoActivateWindow);
             ForegroundWarning(p.cfg.mobPulled_AutoActivateWindow);
-            ImGui.Checkbox("Print warning in chat", ref p.cfg.mobPulled_ChatMessage);
-            ImGui.Checkbox("Display an in-game toast", ref p.cfg.mobPulled_Toast);
+            ImGui.Checkbox(TcLoc.L("Print warning in chat"), ref p.cfg.mobPulled_ChatMessage);
+            ImGui.Checkbox(TcLoc.L("Display an in-game toast"), ref p.cfg.mobPulled_Toast);
             DrawSoundSettings(ref p.cfg.mobPulled_SoundSettings);
             ImGui.PushStyleColor(ImGuiCol.Text, ImGuiColors.DalamudOrange);
-            ImGui.Checkbox("Execute actions even if game is active", ref p.cfg.mobPulled_AlwaysExecute);
+            ImGui.Checkbox(TcLoc.L("Execute actions even if game is active"), ref p.cfg.mobPulled_AlwaysExecute);
             ImGui.PopStyleColor();
             DrawHttpMaster(p.cfg.mobPulled_HttpRequests, ref p.cfg.mobPulled_HttpRequestsEnable,
                 "$M - mob name");
-            if(ImGui.CollapsingHeader($"List of watched mobs (currently contains {p.cfg.mobPulled_Names.Count})###MPListmobs"))
+            if(ImGui.CollapsingHeader(TcLoc.L($"List of watched mobs (currently contains {p.cfg.mobPulled_Names.Count})###MPListmobs")))
             {
-                ImGui.Checkbox("Allow deleting entries", ref mobAllowDeleting);
+                ImGui.Checkbox(TcLoc.L("Allow deleting entries"), ref mobAllowDeleting);
                 if(p.cfg.mobPulled_Names.Count > 0)
                 {
                     ImGui.SameLine();
-                    if(ImGui.Button("Export mob names to clipboard"))
+                    if(ImGui.Button(TcLoc.L("Export mob names to clipboard")))
                     {
                         ImGui.SetClipboardText(string.Join("\n", p.cfg.mobPulled_Names));
                     }
@@ -54,7 +54,7 @@ internal partial class ConfigGui
                 {
                     if(mobAllowDeleting)
                     {
-                        if(ImGui.SmallButton($"Delete##{s.GetHashCode()}"))
+                        if(ImGui.SmallButton(TcLoc.L($"Delete##{s.GetHashCode()}")))
                         {
                             mobToDelete = s;
                         }
@@ -62,10 +62,10 @@ internal partial class ConfigGui
                     }
                     ImGui.Text(s);
                 }
-                ImGui.TextColored(ImGuiColors.DalamudOrange, "Add mobs (one per line; case sensitive; extra spaces will be trimmed; duplicates will be removed)");
+                ImGui.TextColored(ImGuiColors.DalamudOrange, TcLoc.T("Add mobs (one per line; case sensitive; extra spaces will be trimmed; duplicates will be removed)"));
                 ImGui.InputTextMultiline("##addMobs", ref mobsToAdd, 100000,
                     new Vector2(ImGui.GetContentRegionAvail().X, Math.Min((mobsToAdd.Split('\n').Length + 1) * ImGui.CalcTextSize("AAAAAAAA").Y, 300f)));
-                if(ImGui.Button($"Add mobs"))
+                if(ImGui.Button(TcLoc.L($"Add mobs")))
                 {
                     foreach(var mob in mobsToAdd.Split("\n"))
                     {
@@ -81,14 +81,14 @@ internal partial class ConfigGui
                 }
             }
 
-            if(ImGui.CollapsingHeader($"List of territories where module will be enabled, currently has {p.cfg.mobPulled_Territories.Count} entries###MPListOfTerr"))
+            if(ImGui.CollapsingHeader(TcLoc.L($"List of territories where module will be enabled, currently has {p.cfg.mobPulled_Territories.Count} entries###MPListOfTerr")))
             {
                 ImGui.SetNextItemWidth(200f);
                 ImGui.InputTextWithHint("##terrSearch", "Filter...", ref terrSearchOptions.filter, 100);
                 ImGui.SameLine();
-                ImGui.Checkbox("Only world zones", ref terrSearchOptions.onlyWorld);
+                ImGui.Checkbox(TcLoc.L("Only world zones"), ref terrSearchOptions.onlyWorld);
                 ImGui.SameLine();
-                ImGui.Checkbox("Only selected", ref terrSearchOptions.onlySelected);
+                ImGui.Checkbox(TcLoc.L("Only selected"), ref terrSearchOptions.onlySelected);
                 if(p.mobPulled.territories.TryGetValue(Svc.ClientState.TerritoryType, out var v))
                 {
                     MPPrintZone(Svc.ClientState.TerritoryType, v);

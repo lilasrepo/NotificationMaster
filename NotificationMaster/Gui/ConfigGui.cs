@@ -50,21 +50,21 @@ internal partial class ConfigGui : IDisposable
             {
                 if(p.fileSelector.IsSelecting())
                 {
-                    ImGui.Text("Awaiting file selection...");
+                    ImGui.Text(TcLoc.T("Awaiting file selection..."));
                 }
                 else
                 {
                     PatreonBanner.DrawRight();
                     ImGui.BeginTabBar("##NMtabs");
-                    DrawTab("GP replenish", DrawGpNotify, p.cfg.gp_Enable);
-                    DrawTab("Cutscene ending", DrawCutsceneConfig, p.cfg.cutscene_Enable);
-                    DrawTab("Chat message", DrawChatMessageGui, p.cfg.chatMessage_Enable);
-                    DrawTab("Duty pop", DrawCfPopConfig, p.cfg.cfPop_Enable);
-                    DrawTab("Connection error", DrawLoginErrorConfig, p.cfg.loginError_Enable);
-                    DrawTab("Approaching map flag", DrawMapFlagConfig, p.cfg.mapFlag_Enable);
-                    DrawTab("Mob pulled", DrawMobPulledConfig, p.cfg.mobPulled_Enable);
-                    DrawTab("PartyFinder", DrawPartyFinderConfig, p.cfg.partyFinder_Enable);
-                    DrawTab("Fish Notify", DrawFishBiteConfig, p.cfg.fishBite_Enable);
+                    DrawTab(TcLoc.L("GP replenish"), DrawGpNotify, p.cfg.gp_Enable);
+                    DrawTab(TcLoc.L("Cutscene ending"), DrawCutsceneConfig, p.cfg.cutscene_Enable);
+                    DrawTab(TcLoc.L("Chat message"), DrawChatMessageGui, p.cfg.chatMessage_Enable);
+                    DrawTab(TcLoc.L("Duty pop"), DrawCfPopConfig, p.cfg.cfPop_Enable);
+                    DrawTab(TcLoc.L("Connection error"), DrawLoginErrorConfig, p.cfg.loginError_Enable);
+                    DrawTab(TcLoc.L("Approaching map flag"), DrawMapFlagConfig, p.cfg.mapFlag_Enable);
+                    DrawTab(TcLoc.L("Mob pulled"), DrawMobPulledConfig, p.cfg.mobPulled_Enable);
+                    DrawTab(TcLoc.L("PartyFinder"), DrawPartyFinderConfig, p.cfg.partyFinder_Enable);
+                    DrawTab(TcLoc.L("Fish Notify"), DrawFishBiteConfig, p.cfg.fishBite_Enable);
                     PatreonBanner.RightTransparentTab();
                     ImGui.EndTabBar();
                 }
@@ -105,7 +105,7 @@ internal partial class ConfigGui : IDisposable
     {
         if(display)
         {
-            ImGui.TextColored(ImGuiColors.DalamudRed, "Unfortunately bringing FFXIV to foreground isn't very reliable function.\nIf it fails to work for you - not much can be done.");
+            ImGui.TextColored(ImGuiColors.DalamudRed, TcLoc.T("Unfortunately bringing FFXIV to foreground isn't very reliable function.\nIf it fails to work for you - not much can be done."));
         }
     }
 }
