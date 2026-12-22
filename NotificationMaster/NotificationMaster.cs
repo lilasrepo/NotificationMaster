@@ -38,7 +38,7 @@ public class NotificationMaster : IDalamudPlugin
     public string Name => "NotificationMaster";
 
     public NotificationMaster(IDalamudPluginInterface pluginInterface)
-    {
+    { TcMenu.Init(pluginInterface);
         P = this;
         ECommonsMain.Init(pluginInterface, this, Module.DalamudReflector);
         EzConfig.PluginConfigDirectoryOverride = "NotificationMaster";

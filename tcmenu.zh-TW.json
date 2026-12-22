@@ -1,0 +1,16 @@
+{
+  "project": "NotificationMaster",
+  "hook": {
+    "file": "NotificationMaster/NotificationMaster.cs",
+    "after": "public NotificationMaster(IDalamudPluginInterface pluginInterface)\n    {",
+    "expr": "pluginInterface"
+  },
+  "Punchline": {
+    "en": "Currently supports notifications: chat messages, approaching map flag, duty found, ending of cutscenes, gp restoration, error during logging in, mob has been pulled.",
+    "zh": "目前支援的通知：聊天訊息、接近地圖標記、副本配對成功、過場動畫結束、採集力恢復、登入錯誤、怪物被拉走。"
+  },
+  "Description": {
+    "en": "Notifies you about various events while your game is minimized.",
+    "zh": "遊戲最小化時，通知你各種事件。"
+  }
+}
